@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-NZ" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rule · Ducky Books</title>
+<meta name="description" content="The five million dong rule as a specification: legal basis, trigger, decision table, acceptance criteria, edge cases and limits.">
+<link rel="stylesheet" href="assets/trang.css" />
+</head>
+<body>
+<div class="thanh-dinh">
+  <div class="thanh-trong">
+    <span class="thanh-dau" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFAF0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span>
+    <span class="thanh-nhan" aria-hidden="true">Portfolio</span>
+    <nav class="thanh-lk" aria-label="Pages of this portfolio">
+      <a href="index.html" title="The main page">Main page</a>
+      <a href="quy-tac.html" aria-current="page" title="You are on this page: One business rule, written in full">A rule</a>
+      <a href="so-lieu.html" title="Every figure with its SQL">Six numbers</a>
+      <a href="uat.html" title="User acceptance test">Test script</a>
+    </nav>
+    <button type="button" class="thanh-len" data-len-dau>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>Top
+    </button>
+  </div>
+</div>
+
+<div class="khung">
+
+<p class="nhom">Business rule spec · Ducky Books</p>
+<h1>One rule, in full</h1>
+
+<p class="dan">In plain words: pay a big purchase in cash, and the company cannot claim back the tax on it. Below is that rule, written exactly enough to build and test.</p>
+
+<h2>1. The rule</h2>
+
+<div class="the">
+<dl>
+  <dt>Rule</dt>
+  <dd>If a purchase invoice at or above the threshold is paid in cash, the buyer cannot claim back the VAT on it. VAT is a tax added to the price.</dd>
+
+  <dt>Legal basis</dt>
+  <dd>Decree 181/2025/ND-CP, Article 26, under VAT Law 48/2024/QH15.</dd>
+
+  <dt>Threshold</dt>
+  <dd>5,000,000 dong, in force from 1 July 2025.</dd>
+
+  <dt>Why it matters</dt>
+  <dd>The books still add up when this goes wrong, so only an audit would catch it.</dd>
+</dl>
+</div>
+
+<h2>2. What triggers it</h2>
+
+<p>Checked on every purchase invoice, before posting and each time the review screen opens. All three must be true:</p>
+
+<div class="cuon">
+<table>
+  <thead><tr><th>#</th><th>Condition</th><th>Why written this way</th></tr></thead>
+  <tbody>
+    <tr><td>T1</td><td>A purchase, not a sale.</td><td>Only the buyer on a purchase invoice can deduct VAT; a sales invoice carries no such risk.</td></tr>
+    <tr><td>T2</td><td>Total with VAT at or above the threshold.</td><td>Exactly 5,000,000 dong counts.</td></tr>
+    <tr><td>T3</td><td>The invoice does not say it was paid by bank transfer, and no one has confirmed how it was paid.</td><td>Confirmation ends the check.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="chan">
+  <p><b>The threshold is read by the invoice's date, not today's.</b> It sits in one table with its start date and decree. Only one copy exists, so there is no second one to fall out of date.</p>
+</div>
+
+<h2>3. What the software does</h2>
+
+<p>Each invoice goes into the first group that matches. Cash comes first, because cash is what loses the deduction. Then payment evidence, strongest first. It is checked fresh every time, so the answer cannot go out of date.</p>
+
+<div class="cuon">
+<table>
+  <thead><tr><th>Order</th><th>Group</th><th>What was found</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Both</td><td>Cash and bank payment.</td><td>Open it. Something is wrong.</td></tr>
+    <tr><td>2</td><td>Cash present</td><td>From the cash account.</td><td>VAT deduction lost.</td></tr>
+    <tr><td>3</td><td>Bank statement</td><td>The bank's own statement shows the full payment.</td><td>The strongest proof.</td></tr>
+    <tr><td>4</td><td>Bank payment</td><td>The books show a bank payment, but the bank statement does not confirm the full amount.</td><td>Weaker proof.</td></tr>
+    <tr><td>5</td><td>Offset</td><td>Marked as paid, but with no cash or bank payment.</td><td>Probably settled against money the seller owed us. A person should check it.</td></tr>
+    <tr><td>6</td><td>Nothing linked</td><td>No payment document.</td><td>Unknown, not innocent. Review it again once a payment document appears.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>4. Acceptance criteria</h2>
+
+<p>The tests it must pass before the rule counts as finished.</p>
+
+<div class="cuon">
+<table>
+  <thead><tr><th>#</th><th>Given, when, then</th></tr></thead>
+  <tbody>
+    <tr><td>A1</td><td>Exactly 5,000,000 dong, after the start date, nothing linked: group 6, not skipped.</td></tr>
+    <tr><td>A2</td><td>4,999,999 dong: not listed.</td></tr>
+    <tr><td>A3</td><td>Before the start date: earlier value applies, even if entered today.</td></tr>
+    <tr><td>A4</td><td>Paid in cash: group 2, reason names the cash account.</td></tr>
+    <tr><td>A5</td><td>Confirmed by a person: leaves the list, never returns on its own.</td></tr>
+    <tr><td>A6</td><td>Undo one confirmation, no other invoice touched.</td></tr>
+    <tr><td>A7</td><td>By default only a person confirms. An optional setting, off unless the chief accountant turns it on, lets the software confirm when the bank statement shows full payment.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>5. Edge cases it must handle</h2>
+
+<p>Both come from real books, and both are handled.</p>
+
+<div class="cuon">
+<table>
+  <thead><tr><th>#</th><th>Case</th><th>What the check must do</th></tr></thead>
+  <tbody>
+    <tr><td>E1</td><td>Settled from the bank statement screen.</td>
+        <td>No payment link is written here, so the check must also read the bank statement. Otherwise a paid invoice shows as unpaid.</td></tr>
+    <tr><td>E2</td><td>Marked "pay now" in cash at posting.</td>
+        <td>The cash account goes down but no payment link is written, so the check must also read the cash account. Otherwise it misses the very case the rule is for.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>6. What it may not do</h2>
+
+<div class="chan">
+  <p>It may not post anything. It confirms an invoice only through that optional setting. Only the chief accountant's account can turn that setting on.</p>
+</div>
+
+<h2>7. When this stops applying</h2>
+
+<p>When the decree or the threshold changes, or when a payment path appears that the six groups do not cover.</p>
+
+<div class="the">
+  <p><b>Why this page exists.</b> The video shows the output. This shows the input: a real rule turned into an exact written one. Section 1 can be checked against the published decree.</p>
+</div>
+
+<footer>
+  <p>The rule is translated from Vietnamese.</p>
+  <p><a href="mailto:ledinhduc1612@gmail.com">ledinhduc1612@gmail.com</a></p>
+</footer>
+
+</div>
+
+<script>
+
+(function () {
+  var thanh = document.querySelector('.thanh-dinh')
+  var nut = document.querySelector('[data-len-dau]')
+  if (!thanh || !nut) return
+  var itChuyenDong = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  var cho = false
+  function xet() {
+    cho = false
+    thanh.classList.toggle('da-cuon', window.scrollY > window.innerHeight * 0.6)
+  }
+  window.addEventListener('scroll', function () {
+    if (!cho) { cho = true; window.requestAnimationFrame(xet) }
+  }, { passive: true })
+  xet()
+  nut.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: itChuyenDong ? 'auto' : 'smooth' })
+    var dau = document.querySelector('h1')
+    if (dau) { dau.setAttribute('tabindex', '-1'); dau.focus({ preventScroll: true }) }
+  })
+})()
+</script>
+</body>
+</html>

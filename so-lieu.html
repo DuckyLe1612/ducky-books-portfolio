@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-NZ" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six numbers · Ducky Books</title>
+<meta name="description" content="Every figure with the SQL that produced it, so anyone can check the working.">
+<link rel="stylesheet" href="assets/trang.css" />
+</head>
+<body>
+<div class="thanh-dinh">
+  <div class="thanh-trong">
+    <span class="thanh-dau" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFAF0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span>
+    <span class="thanh-nhan" aria-hidden="true">Portfolio</span>
+    <nav class="thanh-lk" aria-label="Pages of this portfolio">
+      <a href="index.html" title="The main page">Main page</a>
+      <a href="quy-tac.html" title="One business rule, written in full">A rule</a>
+      <a href="so-lieu.html" aria-current="page" title="You are on this page: Every figure with its SQL">Six numbers</a>
+      <a href="uat.html" title="User acceptance test">Test script</a>
+    </nav>
+    <button type="button" class="thanh-len" data-len-dau>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>Top
+    </button>
+  </div>
+</div>
+
+<div class="khung">
+
+<p class="nhom">Working · Ducky Books</p>
+<h1>Six numbers, six queries</h1>
+
+<p class="dan">Six key numbers, each with the exact question asked of the database to get it. Read only, against the working database, 5 September 2026. Nothing sampled, nothing scaled up.</p>
+
+<div class="the">
+  <p><b>Why show the queries.</b> So you can check what I counted, and argue with it.</p>
+  <p>The database is SQLite, encrypted on disk. It was opened read only (<code>query_only = 1</code>), so nothing could change the books.</p>
+</div>
+
+<h2>1. Invoices by direction and source</h2>
+<p class="ra">Result: <b>42,655</b> invoices: <b>23,161</b> purchases, <b>19,494</b> sales.
+<b>32,158</b> from XML, <b>10,404</b> from the tax portal listing, <b>93</b> typed
+by a person.</p>
+<pre>SELECT direction,
+       source,
+       import_source,
+       COUNT(*) AS invoices
+  FROM invoices
+ GROUP BY direction, source, import_source
+ ORDER BY invoices DESC;</pre>
+
+<div class="chan">
+  <p><b>Two cuts, one total.</b> By source: 32,158 + 10,404 + 93 = 42,655. By direction: 23,161 + 19,494 = 42,655.</p>
+  <p>"Typed by a person" means <code>source</code> = <code>'manual'</code> with no <code>import_source</code>.</p>
+</div>
+
+<h2>2. Ledger size</h2>
+<p class="ra">Result: <b>70,320</b> journal entries in <b>178,197</b> lines, across
+<b>43</b> client businesses.</p>
+<pre>SELECT (SELECT COUNT(*) FROM ledger_entries)                    AS entries,
+       (SELECT COUNT(*) FROM ledger_entry_lines)                AS lines,
+       (SELECT COUNT(DISTINCT client_id) FROM ledger_entries)   AS clients;</pre>
+
+<div class="chan">
+  <p>An entry is one transaction with two or more lines.</p>
+</div>
+
+<h2>3. Bank statement lines</h2>
+<p class="ra">Result: <b>23,671</b> statement lines. <b>1,239</b> of them matched to an invoice.</p>
+<pre>SELECT COUNT(*)                                              AS statement_lines,
+       SUM(CASE WHEN settle_invoice_id IS NOT NULL THEN 1 END) AS matched_to_invoice
+  FROM bank_entries;</pre>
+
+<div class="chan">
+  <p>The other 22,432 lines include wages, tax payments, transfers between the company's own accounts and bank fees, which have no invoice to match.</p>
+</div>
+
+<h2>4. Use of the software</h2>
+<p class="ra">Result: <b>409,668</b> actions by people, <b>29 May 2026</b> to <b>5 September 2026</b>, on
+<b>94</b> of those <b>100</b> days.</p>
+<pre>SELECT COUNT(*)                                          AS actions,
+       MIN(date(created_at))                             AS first_day,
+       MAX(date(created_at))                             AS last_day,
+       COUNT(DISTINCT date(created_at))                  AS days_with_activity
+  FROM audit_logs
+ WHERE user_id IS NOT NULL
+   AND user_id NOT LIKE 'script:%';</pre>
+
+<div class="chan">
+  <p>The two filters leave out <b>40</b> rows from scheduled jobs and <b>6,051</b> written before a signed-in user was attached.</p>
+</div>
+
+<h2>5. Hours at the keyboard</h2>
+<p class="ra">Result: <b>105</b> hours in June, <b>181</b> hours in July and <b>236</b> hours in August.</p>
+<pre>-- Gaps of five minutes or less between one person's consecutive actions
+-- are counted as time at the keyboard. A longer gap is not.
+SELECT user_id, created_at
+  FROM audit_logs
+ WHERE user_id IS NOT NULL
+   AND user_id NOT LIKE 'script:%'
+ ORDER BY user_id, created_at;</pre>
+
+<div class="chan">
+  <p>Hours rose over the same months, while the companies on the system grew to 43 by 5 September.</p>
+  <p>The five minute rule is applied afterwards in code. It is a judgement call: change the threshold and the hours change.</p>
+</div>
+
+<h2>6. What the accountant corrects</h2>
+<p class="ra">Result: <b>10,724</b> times a person changed the account the software proposed.
+<b>5,734</b> of them kept the suggested category but chose a more specific one inside it.</p>
+<pre>SELECT json_extract(metadata, '$.previous') AS proposed,
+       json_extract(metadata, '$.next')     AS chosen,
+       COUNT(*)                        AS times
+  FROM audit_logs
+ WHERE action = 'ledger.line.account_edit'
+ GROUP BY proposed, chosen
+ ORDER BY times DESC;</pre>
+
+<div class="chan">
+  <p>Ten thousand changes looks like a big gap for automation. Split by day, three days alone carry 60.4%, and ten days carry 82.4%. Most of it was one person cleaning up old imports, not everyday corrections.</p>
+  <p>The costly part is the checking, not the changes. So the aim moved from better guesses to showing what has already been checked.</p>
+</div>
+
+<div class="the">
+  <p><b>What this page is for.</b> In this work, someone asks which rows you counted, which you left out, and whether you noticed the difference.</p>
+</div>
+
+<footer>
+  <p>Column and table names are as the database defines them. No client names, tax numbers or money amounts appear here.</p>
+  <p><a href="mailto:ledinhduc1612@gmail.com">ledinhduc1612@gmail.com</a></p>
+</footer>
+
+</div>
+
+<script>
+
+(function () {
+  var thanh = document.querySelector('.thanh-dinh')
+  var nut = document.querySelector('[data-len-dau]')
+  if (!thanh || !nut) return
+  var itChuyenDong = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  var cho = false
+  function xet() {
+    cho = false
+    thanh.classList.toggle('da-cuon', window.scrollY > window.innerHeight * 0.6)
+  }
+  window.addEventListener('scroll', function () {
+    if (!cho) { cho = true; window.requestAnimationFrame(xet) }
+  }, { passive: true })
+  xet()
+  nut.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: itChuyenDong ? 'auto' : 'smooth' })
+    var dau = document.querySelector('h1')
+    if (dau) { dau.setAttribute('tabindex', '-1'); dau.focus({ preventScroll: true }) }
+  })
+})()
+</script>
+</body>
+</html>
