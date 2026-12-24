@@ -1,7 +1,6 @@
 # Ducky Books, work showcase
 
-Four pages describing accounting software I specified, directed and verified. It is in daily
-use by a bookkeeping practice, which kept the books of 43 client businesses on it by September 2026.
+Four pages about accounting software for a bookkeeping practice in Vietnam, which uses it every day.
 
 **Live page:** https://duckyle1612.github.io/ducky-books-portfolio/
 
@@ -17,9 +16,11 @@ number or amount appears anywhere.
 
 ## About the numbers
 
-The figures were counted on the running system in August and September 2026, most of them on
-5 September. Six of them are shown with the database query behind them. The count of automated tests comes from the
-product's code. Nothing is estimated or scaled up.
+The figures on the pages were counted read only on the working system, as of 15:09 on 22 December 2026,
+Vietnam time. Each of those counts is shown with the exact database query behind it. The typing hours and their value
+are an estimate, marked as one, with every step shown. Two counts come from elsewhere: business decisions from the
+decision log, and automated tests from the last full test run, on 22 December 2026. The opening and closing figures in
+the video were counted at the same time as the pages. The 63 legal records shown midway were counted in September.
 
 ## About the music
 

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
 <title>Dinh Duc Le · Ducky Books</title>
-<meta name="description" content="Accounting software a bookkeeping practice uses to keep its clients' books. Specified, directed and checked by Dinh Duc Le. Screens show generated demo data only." />
-<meta property="og:title" content="Dinh Duc Le · Ducky Books" />
-<meta property="og:description" content="42,655 invoices went into these books. A person typed 93 of them." />
+<meta name="description" content="Dinh Duc Le, Auckland. Ducky Books is accounting software that reads invoices from files, in daily use at a bookkeeping practice in Vietnam." />
+<meta property="og:title" content="Dinh Duc Le · Business and data analysis" />
+<meta property="og:description" content="Accounting software that reads invoices from files, in daily use at a bookkeeping practice in Vietnam." />
 <meta property="og:type" content="website" />
 <link rel="stylesheet" href="assets/trang.css" />
 </head>
@@ -17,12 +17,12 @@
     <span class="thanh-dau" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFAF0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span>
     <span class="thanh-nhan" aria-hidden="true">Portfolio</span>
     <nav class="thanh-lk" aria-label="Pages of this portfolio">
-      <a href="index.html" aria-current="page" title="You are on this page: The main page">Main page</a>
-      <a href="quy-tac.html" title="One business rule, written in full">A rule</a>
-      <a href="so-lieu.html" title="Every figure with its SQL">Six numbers</a>
-      <a href="uat.html" title="User acceptance test">Test script</a>
+      <a href="index.html" aria-current="page" title="You are on this page: The main page">Home</a>
+      <a href="quy-tac.html" title="One business rule, written in full">Business rule</a>
+      <a href="so-lieu.html" title="Each figure with the SQL behind it">Numbers and SQL</a>
+      <a href="uat.html" title="User acceptance test script">UAT script</a>
     </nav>
-    <button type="button" class="thanh-len" data-len-dau>
+    <button type="button" class="thanh-len" data-len-dau aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5M5 12l7-7 7 7"/>
@@ -36,160 +36,125 @@
 <header class="masthead">
   <div class="danh">
     <p class="ten">Dinh Duc Le</p>
-    <p class="nghe">Business Analyst · Data Analyst</p>
+    <p class="nghe">Business and data analysis</p>
   </div>
   <div class="lienhe">
     <span>Auckland, New Zealand</span>
     <span><a href="mailto:ledinhduc1612@gmail.com">ledinhduc1612@gmail.com</a></span>
-    <span class="dumuc">Ducky Books · accounting software</span>
   </div>
 </header>
 
 <div class="blk-lead">
-  <h1>42,655 invoices went into these books. <br>A person typed <em>93</em> of them.</h1>
-  <p class="standfirst">Accounting software for a bookkeeping practice in Vietnam. By September 2026, it kept the books of 43 businesses.</p>
+  <h1>Accounting software for a bookkeeping practice in Vietnam</h1>
+  <p class="standfirst">The chief accountant at a small bookkeeping practice in Vietnam used to spend a good part of her day entering invoices. In May 2026 I started building Ducky Books, which reads them from files instead. Of the 74,060&nbsp;invoices in it so far, people have typed 210. The office has used it every day since 12&nbsp;June.</p>
+  <p class="quyen"><b>I'm looking for an analyst role in Auckland.</b> I have an open Post&nbsp;Study&nbsp;Work&nbsp;visa, valid into 2029, so I don't need sponsorship and can start now.</p>
 
- <div class="xem hien">
-    <p class="kicker">98 seconds</p>
-    <h2>Rather watch than read.</h2>
   <figure class="phim">
-    <video controls preload="none" playsinline poster="images/demo-poster-v20.webp" width="1920" height="1080">
-      <source src="images/ducky-books-demo-v20.mp4?v=2" type="video/mp4" />
-      Your browser cannot play this video.
-    </video>
-    <figcaption>The real software, on made-up data. No speech. Music: <i>Moment of Peace</i> by MickeysCat, Pixabay.</figcaption>
+    <div class="phim-khung">
+      <video controls preload="none" playsinline poster="images/demo-poster-v22.webp" width="1920" height="1080">
+        <source src="images/ducky-books-demo-v21.mp4" type="video/mp4" />
+        Your browser cannot play this video.
+      </video>
+      <button type="button" class="phim-nut" hidden aria-label="Play the video, 98 seconds, no speech"><span class="phim-nut-chu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play</span></button>
+    </div>
+    <script>
+    (function () {
+      var v = document.querySelector('.phim video'), n = document.querySelector('.phim-nut')
+      if (!v || !n) return
+      v.removeAttribute('controls'); n.hidden = false
+      n.addEventListener('click', function () {
+        v.setAttribute('controls', ''); n.hidden = true; v.focus()
+        var p = v.play(); if (p && p.catch) p.catch(function () {})
+      })
+    })()
+    </script>
+    <figcaption>Ducky Books, shown with made-up data. 98 seconds, no speech. Some figures in the video are from September. Music: <i>Moment of Peace</i> by MickeysCat, Pixabay.</figcaption>
   </figure>
- </div>
+
+  <figure class="bd bd-mo" id="who-types">
+    <p class="bd-gioi">The practice does the accounts for other businesses, and the work starts with their invoices.</p>
+    <p class="bd-hoi">How the invoices get in</p>
+    <p class="bd-tra bd-tra-to"><span>Nearly all are read from files.</span></p>
+    <div class="th">
+      <p class="th-tren"><span><i class="mau tay" aria-hidden="true"></i><b>210</b> invoices typed by a person</span></p>
+      <div class="th-thanh" role="img" aria-label="74,060 invoices: 56,207 read by the software from e-invoice files, 17,643 read by the software from tax office lists, 210 typed by a person."><span class="th-doan may" style="flex-grow:56207"></span><span class="th-doan ds" style="flex-grow:17643"></span><span class="th-doan tay" style="flex-grow:210"></span></div>
+      <div class="th-duoi hai-nhan"><p style="flex-grow:56207"><i class="mau tep" aria-hidden="true"></i><b>56,207</b> read by the software from e-invoice files</p><p style="flex-grow:17853"><i class="mau ds" aria-hidden="true"></i><b>17,643</b> read by the software from tax office lists</p></div>
+    </div>
+    <figcaption>Every invoice recorded from June to 22&nbsp;December 2026, including ones dated before June. The three parts add up to 74,060. A tax office list is a list of invoices downloaded from the tax office website. <a href="so-lieu.html">See the query</a>.</figcaption>
+  </figure>
+
 </div>
 
-<div class="blk-tomtat">
-  <div class="tomtat hien">
-    <dl>
-      <dt>What I did</dt><dd>Wrote the rules the software follows, and checked them with the chief accountant and against the law.</dd>
-      <dt>Code</dt><dd>Mostly written by AI coding tools, under my direction.</dd>
-      <dt>Looking for</dt><dd>A graduate analyst role in Auckland: business, data or process.</dd>
-    </dl>
-  </div>
-  <p class="credential"><b>Post Study Work visa.</b> Any employer, to July 2029.</p>
-  <p class="credential"><b>Other companies have bought it too.</b></p>
-</div>
-
-<div class="blk">
-  <h2 class="hien">What changed</h2>
+<div class="blk blk-xam" id="my-part">
+  <h2 class="hien">What I did</h2>
+  <p class="duoi-h2 hien">AI tools wrote most of the code. I did the parts they aren't much good at: finding out how this office really works, and noticing when an answer is wrong.</p>
   <ul class="ba hien">
-    <li><b>Almost no typing.</b> Invoices load from e-invoice files and from listings downloaded from the tax portal.</li>
-    <li><b>A person still decides.</b> The software suggests; nothing is posted until a person has reviewed it.</li>
-    <li><b>In daily use.</b> Used on <b>94</b> of its first <b>100</b> days.</li>
+    <li><b>Asking the chief accountant</b> I'm not an accountant, so I ask her. If an item's stock is below zero, should month end still go ahead? I set out the options, and she said no: stop, and ask for a reason. She has made 632 decisions like that one so far, each written down with its date.</li>
+    <li><b>Testing the guesses</b> I tried having the software guess who each bank payment was to or from. When it guessed, it was right 96.4% of the time, but that still left 47 wrong guesses. Stricter rules got that down to one. That one looked just like the right ones, so the chief accountant kept the guessing switched off.</li>
+    <li><b>Keeping a list of mistakes</b> One AI tool gave me an answer after reading only half a file. When something like that happens I ask why, and the cause gets written down. For 51&nbsp;kinds of mistake there is now an automatic check, so they get caught if they come back.</li>
   </ul>
-  <p class="asof hien">Counted on the working system, 5 September 2026.</p>
+  <p class="duoi-h2 camon hien">Thank you to the chief accountant for all those answers, and to everyone in the office who tells me when something is wrong.</p>
 </div>
 
-<div class="blk blk-xam">
-  <p class="kicker hien" id="work">The business analysis work</p>
-  <h2 class="hien">What carries over: the work between the expert and the system.</h2>
-  <ul class="ba lien hien">
-    <li>Write rules down exactly, with acceptance criteria: <a href="quy-tac.html">A rule</a>.</li>
-    <li>Measure, and show the query behind each number: <a href="so-lieu.html">Six numbers</a>.</li>
-    <li>Agree what "working" means, in 32 steps: <a href="uat.html">The test script</a>.</li>
-  </ul>
+<div class="blk" id="results">
+  <h2 class="hien">Where it is now</h2>
+  <p class="duoi-h2 hien">The software drafts most of the entries that come from invoices, and someone in the office approves them. I haven't measured the total time saved yet. Below is an estimate for one part.</p>
+  <figure class="bd hien" id="typing-estimate">
+    <p class="bd-hoi">Typing in invoices <span class="bd-uoc">Estimate</span></p>
+    <p class="bd-tra bd-tra-to"><span>About 1,700&nbsp;hours less than typing by hand</span></p>
+    <p class="bd-ghi">Since June, for 56,207 invoices.</p>
+    <ul class="tg">
+      <li><p><b>1,900&nbsp;hours</b> to type them in by hand</p><div class="tg-ray" aria-hidden="true"><span class="tg-thanh tay" style="--v:1900"></span></div></li>
+      <li><p><b>220&nbsp;hours</b> to load them from files</p><div class="tg-ray" aria-hidden="true"><span class="tg-thanh may" style="--v:220"></span></div></li>
+    </ul>
+    <p class="bd-ghi">Those 1,700&nbsp;hours are about eight months of one person's work, or about $5,300 at an office clerk's pay in Vietnam.</p>
+    <table class="luong bac">
+      <caption>What people earn in Vietnam <span>New Zealand dollars, with Vietnamese dong underneath</span></caption>
+      <thead><tr><td></td><th scope="col">An hour</th><th scope="col">A month</th><th scope="col">A year</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Legal minimum <span>2026</span></th><td>$1.80<span>25,500</span></td><td>$380<span>5.31m</span></td><td>$4,600<span>63.7m</span></td></tr>
+        <tr><th scope="row">Average employee <span>2024</span></th><td>$3.00<span>41,700</span></td><td>$620<span>8.67m</span></td><td>$7,400<span>104m</span></td></tr>
+        <tr class="day"><th scope="row">Office clerk <span>2024</span></th><td>$3.20<span>44,800</span></td><td>$665<span>9.31m</span></td><td>$8,000<span>112m</span></td></tr>
+        <tr><th scope="row">Manager <span>2024</span></th><td>$4.90<span>68,800</span></td><td>$1,020<span>14.3m</span></td><td>$12,300<span>172m</span></td></tr>
+      </tbody>
+    </table>
+    
+    <figcaption>One invoice takes about 2&nbsp;minutes to type, or about 14&nbsp;seconds of someone's time to load. Both were timed in Ducky Books. Checking the entries is not counted. <a href="so-lieu.html#estimate">See every step</a>. <span class="bd-nguon">Pay in 2024: <a href="https://www.nso.gov.vn/wp-content/uploads/2026/05/01-Sach-Bao-cao-lao-dong-viec-lam-2024-tieng-Anh_up-web.pdf#page=42">Labour Force Survey 2024</a>, table 3.5, page 41, National Statistics Office of Vietnam (in English, 6 MB). It is the latest one I found with pay by occupation. Minimum pay in 2026: Decree 293/2025, the highest of four regional rates, <a href="https://en.baochinhphu.vn/new-policies-take-effect-from-january-2026-111260102154753694.htm">reported in English</a> by the government's news site. An hour is a month's pay divided by 208, which is 26 days of 8 hours. One New Zealand dollar is about 14,000 dong. The $5,300 was worked out before rounding.</span></figcaption>
+  </figure>
+  <div class="kc hien" id="check-the-numbers">
+  <p class="kc-tieu">Where these numbers come from</p>
+  <dl>
+    <dt>Date</dt><dd>Counts are as at 22&nbsp;December 2026, unless a line below says otherwise.</dd>
+    <dt>Source</dt><dd>The practice's working system, opened read only so nothing in it could change. The two timings come from a backup copy.</dd>
+    <dt>Queries</dt><dd>Every count from that system has its full query on <a href="so-lieu.html">Numbers and SQL</a>, and the estimate shows every step.</dd>
+    <dt>Project logs</dt><dd>The 632 decisions, and the 51 kinds of mistake out of 94 logged so far. The bank test ran on 30&nbsp;August 2026, over 30&nbsp;days of transactions; it made a guess for about one in four.</dd>
+    <dt>Raw data</dt><dd>These are real businesses' accounts, so they stay private.</dd>
+  </dl>
+</div>
 </div>
 
-<div class="blk">
-  <h2 class="hien">Two things I learned</h2>
-  <ul class="hai hien">
-    <li><b>Some checks should stay with a person.</b> In a 30-day test, a feature that guessed who each bank line was from or to was right on <b>96.4%</b> of its guesses. Its wrong guesses looked just as certain, so the chief accountant chose to keep it off.</li>
-    <li><b>Break a number down first.</b> <b>10,724</b> account changes looked like a big gap for automation. Split by day, most were a few clean-up sessions.</li>
+<div class="blk blk-xam" id="documents">
+  <h2 class="hien">A closer look</h2>
+  <ul class="ba hien">
+    <li><b><a href="quy-tac.html">One business rule</a></b> Written out in full, ready to build and test. I check rules with the chief accountant and against the legislation.</li>
+    <li><b><a href="so-lieu.html">Numbers and SQL</a></b> The query behind each count on this page. An AI tool wrote the queries. I chose what to count, and checked the invoice total two ways.</li>
+    <li><b><a href="uat.html">A test script</a></b> 32 steps for the chief accountant to run on real books. It has not been run start to finish yet. Automated tests run before every new version.</li>
   </ul>
-</div>
-
-<div class="blk-quiet">
-  <div class="callout hien">
-    <p><b>I did not do this alone.</b> The people who use it every day catch its mistakes. It is as much theirs as mine.</p>
-  </div>
 </div>
 
 <div class="blk-close">
-  <h2 class="hien">The 93 it cannot read.</h2>
-  <p class="big hien">Someone does them by hand. I would like my next job to be finding the next 93.</p>
+  <h2 class="hien">I'd be glad to hear from you.</h2>
+  <p class="big hien">If you think I could be useful to your team, or you have a question about any of this, please email me.</p>
+  <p class="big thu hien"><a href="mailto:ledinhduc1612@gmail.com">ledinhduc1612@gmail.com</a></p>
 </div>
 
 <footer>
-  <div class="lines">
-    <span><a href="mailto:ledinhduc1612@gmail.com">ledinhduc1612@gmail.com</a></span>
-    <span>Auckland, New Zealand</span>
-  </div>
-  <p class="fine">The video shows a separate copy with made-up data. No client data appears.</p>
+  <p class="hoc">Bachelor of Business (Information Systems), Auckland University of Technology (AUT), 2023–2025</p>
+  <p class="fine">No client data appears on these pages.</p>
 </footer>
 </div>
 
 <script>
-
-(function () {
-  var thanh = document.querySelector('.mucluc');
-  if (!thanh) return;
-  var lien = Array.prototype.slice.call(thanh.querySelectorAll('a[href^="#"]'));
-  var moc = lien.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-
-  lien.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var dich = document.getElementById(a.getAttribute('href').slice(1));
-      if (!dich) return;
-      e.preventDefault();
-      dich.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      danhDau(dich.id);
-      history.replaceState(null, '', location.pathname + location.search);
-    });
-  });
-
-  var trongDay = thanh.querySelector('.mucluc-trong');
-  var vet = thanh.querySelector('.vet');
-  function danhDau(id) {
-    var dang = null;
-    lien.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + id) { a.setAttribute('aria-current', 'true'); dang = a; }
-      else a.removeAttribute('aria-current');
-    });
-    
-    if (vet) {
-      if (dang) { vet.style.width = dang.offsetWidth + 'px'; vet.style.transform = 'translateX(' + dang.offsetLeft + 'px)'; vet.style.opacity = '1'; }
-      else { vet.style.opacity = '0'; }
-    }
-    
-    if (dang && trongDay && trongDay.scrollWidth > trongDay.clientWidth) {
-      var t = dang.offsetLeft - (trongDay.clientWidth - dang.offsetWidth) / 2;
-      trongDay.scrollTo({ left: Math.max(0, t), behavior: 'smooth' });
-    }
-  }
-
-  if (!('IntersectionObserver' in window)) return;
-
-  new IntersectionObserver(function (ds) {
-    thanh.classList.toggle('roi-dinh', ds[0].intersectionRatio < 1);
-  }, { threshold: [1], rootMargin: '-1px 0px 0px 0px' }).observe(thanh);
-
-  var dangCho = false;
-  function xetMucDangDoc() {
-    dangCho = false;
-    var chon = null;
-    for (var k = 0; k < moc.length; k++) {
-      if (moc[k] && moc[k].getBoundingClientRect().top <= 80) chon = moc[k];
-    }
-    
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      for (var m = moc.length - 1; m >= 0; m--) { if (moc[m]) { chon = moc[m]; break; } }
-    }
-    danhDau(chon ? chon.id : null);
-  }
-  addEventListener('scroll', function () {
-    if (!dangCho) { dangCho = true; requestAnimationFrame(xetMucDangDoc); }
-  }, { passive: true });
-  addEventListener('resize', xetMucDangDoc, { passive: true });
-  xetMucDangDoc();
-})();
-</script>
-
-<script>
-
 (function () {
   var thanh = document.querySelector('.thanh-dinh')
   var nut = document.querySelector('[data-len-dau]')
@@ -209,21 +174,6 @@
     var dau = document.querySelector('h1')
     if (dau) { dau.setAttribute('tabindex', '-1'); dau.focus({ preventScroll: true }) }
   })
-})()
-</script>
-
-<script>
-
-(function () {
-  var el = document.getElementById('how-long')
-  if (!el) return
-  var start = new Date(2026, 4, 28)
-  var now = new Date()
-  var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth()) - (now.getDate() < start.getDate() ? 1 : 0)
-  if (months < 1) return
-  var words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
-  var count = months <= 12 ? words[months - 1] : String(months)
-  el.textContent = 'Since 28 May 2026, ' + count + (months === 1 ? ' month' : ' months') + ' so far, and still in daily use.'
 })()
 </script>
 <script>

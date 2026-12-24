@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Six numbers · Ducky Books</title>
-<meta name="description" content="Every figure with the SQL that produced it, so anyone can check the working.">
+<title>Numbers and SQL · Ducky Books</title>
+<meta name="description" content="Figures from the working system, each with the SQL that produced it, and one estimate with its working.">
 <link rel="stylesheet" href="assets/trang.css" />
 </head>
 <body>
@@ -13,12 +13,12 @@
     <span class="thanh-dau" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFAF0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span>
     <span class="thanh-nhan" aria-hidden="true">Portfolio</span>
     <nav class="thanh-lk" aria-label="Pages of this portfolio">
-      <a href="index.html" title="The main page">Main page</a>
-      <a href="quy-tac.html" title="One business rule, written in full">A rule</a>
-      <a href="so-lieu.html" aria-current="page" title="You are on this page: Every figure with its SQL">Six numbers</a>
-      <a href="uat.html" title="User acceptance test">Test script</a>
+      <a href="index.html" title="The main page">Home</a>
+      <a href="quy-tac.html" title="One business rule, written in full">Business rule</a>
+      <a href="so-lieu.html" aria-current="page" title="You are on this page: Each figure with the SQL behind it">Numbers and SQL</a>
+      <a href="uat.html" title="User acceptance test script">UAT script</a>
     </nav>
-    <button type="button" class="thanh-len" data-len-dau>
+    <button type="button" class="thanh-len" data-len-dau aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5M5 12l7-7 7 7"/>
@@ -30,112 +30,290 @@
 <div class="khung">
 
 <p class="nhom">Working · Ducky Books</p>
-<h1>Six numbers, six queries</h1>
+<h1>The numbers and the queries behind them</h1>
 
-<p class="dan">Six key numbers, each with the exact question asked of the database to get it. Read only, against the working database, 5 September 2026. Nothing sampled, nothing scaled up.</p>
+<p class="dan">Here is the query behind each key number. These are full counts, with no sampling. Section 9 is an estimate and is marked as one.</p>
 
-<div class="the">
-  <p><b>Why show the queries.</b> So you can check what I counted, and argue with it.</p>
-  <p>The database is SQLite, encrypted on disk. It was opened read only (<code>query_only = 1</code>), so nothing could change the books.</p>
+<div class="kc" id="check-the-numbers">
+  <p class="kc-tieu">How you can check these numbers</p>
+  <dl>
+    <dt>Where they come from</dt><dd>The practice's working Ducky Books system, read only. Where marked, a backup copy made the same morning. Counted up to 15:09 on 22&nbsp;December&nbsp;2026, Vietnam time.</dd>
+    <dt>Why no raw data</dt><dd>It is client accounting data, so it stays confidential.</dd>
+    <dt>How to check</dt><dd>Each count below comes with the full query that produced it. Section 9 shows every step of the estimate. The video on the <a href="index.html">main page</a> runs the same software on made-up data.</dd>
+  </dl>
 </div>
 
-<h2>1. Invoices by direction and source</h2>
-<p class="ra">Result: <b>42,655</b> invoices: <b>23,161</b> purchases, <b>19,494</b> sales.
-<b>32,158</b> from XML, <b>10,404</b> from the tax portal listing, <b>93</b> typed
-by a person.</p>
+<div class="the">
+  <p><b>Why show the queries.</b> So you can see exactly what was counted. The queries were written with an AI coding tool under my direction. I chose what to count and checked the results.</p>
+  <p>The database is SQLite, encrypted on disk. It was opened read only (<code>query_only = 1</code>), so nothing could change the books. Times are in UTC, so 15:09 in Vietnam is 08:09.</p>
+  <p>A second script, written separately, counted the invoices at the same moment. It got the same total and the same split by direction.</p>
+</div>
+
+<h2>1. Invoices by source and direction</h2>
+<p class="ra">Result: <b>74,060</b> invoices: <b>41,243</b> purchases, <b>32,817</b> sales.
+<b>56,207</b> from e-invoice files, <b>17,643</b> from tax office lists, <b>210</b> typed by a person.</p>
+<pre>SELECT source,
+       COALESCE(import_source, '') AS import_source,
+       COUNT(*)                    AS invoices
+  FROM invoices
+ WHERE created_at &lt; '2026-12-22 08:09:00'
+ GROUP BY 1, 2
+ ORDER BY invoices DESC;</pre>
 <pre>SELECT direction,
-       source,
-       import_source,
        COUNT(*) AS invoices
   FROM invoices
- GROUP BY direction, source, import_source
- ORDER BY invoices DESC;</pre>
+ WHERE created_at &lt; '2026-12-22 08:09:00'
+ GROUP BY 1;</pre>
 
 <div class="chan">
-  <p><b>Two cuts, one total.</b> By source: 32,158 + 10,404 + 93 = 42,655. By direction: 23,161 + 19,494 = 42,655.</p>
-  <p>"Typed by a person" means <code>source</code> = <code>'manual'</code> with no <code>import_source</code>.</p>
+  <p><b>Two cuts, one total.</b> By source: 56,207 + 17,643 + 210 = 74,060. By direction: 41,243 + 32,817 = 74,060.</p>
+  <p><b>Read in by the software</b> means the files and the lists together: 56,207 + 17,643 = 73,850. That is 99.7% of 74,060.</p>
+  <p><b>Older invoices are in the total.</b> 31,850 of the 74,060 are dated before June 2026. The practice loaded them as well, so do not read the total as a monthly flow.</p>
+  <p>"Typed by a person" means <code>source</code> = <code>'manual'</code> with no <code>import_source</code>. A tax office list is a list of invoices downloaded from the tax office website. It arrives as <code>'manual'</code> too, but the software reads it in, row by row. A list gives the totals of each invoice, not its lines.</p>
 </div>
 
-<h2>2. Ledger size</h2>
-<p class="ra">Result: <b>70,320</b> journal entries in <b>178,197</b> lines, across
-<b>43</b> client businesses.</p>
-<pre>SELECT (SELECT COUNT(*) FROM ledger_entries)                    AS entries,
-       (SELECT COUNT(*) FROM ledger_entry_lines)                AS lines,
-       (SELECT COUNT(DISTINCT client_id) FROM ledger_entries)   AS clients;</pre>
+<h2>2. Who approved each journal entry</h2>
+<p class="ra">Result: <b>131,988</b> journal entries. <b>131,987</b> were approved from a person's account and <b>1</b> by a script. The software approved <b>none</b> on its own.</p>
+<pre>SELECT CASE
+         WHEN confirmed_by = 'may_tu_ghi'            THEN 'the software, by rule'
+         WHEN confirmed_by IN (SELECT id FROM users) THEN 'a person'
+         WHEN confirmed_by LIKE 'script:%'           THEN 'a script'
+         ELSE 'other'
+       END      AS approved_by,
+       COUNT(*) AS entries
+  FROM ledger_entries
+ WHERE created_at &lt; '2026-12-22 08:09:00'
+ GROUP BY 1
+ ORDER BY entries DESC;</pre>
 
 <div class="chan">
-  <p>An entry is one transaction with two or more lines.</p>
+  <p><code>'may_tu_ghi'</code> is the mark the software leaves when it posts by itself. By this date it had left none.</p>
+  <p>The one approved by a script was a correction to a manual VAT entry. The chief accountant decided the correction, and a script applied it.</p>
 </div>
 
-<h2>3. Bank statement lines</h2>
-<p class="ra">Result: <b>23,671</b> statement lines. <b>1,239</b> of them matched to an invoice.</p>
-<pre>SELECT COUNT(*)                                              AS statement_lines,
-       SUM(CASE WHEN settle_invoice_id IS NOT NULL THEN 1 END) AS matched_to_invoice
-  FROM bank_entries;</pre>
+<h2>3. Entries out of balance</h2>
+<p class="ra">Result: <b>0</b>. In every journal entry, the debits equal the credits.</p>
+<pre>SELECT COUNT(*) AS entries_out_of_balance
+  FROM (SELECT entry_id
+          FROM ledger_entry_lines
+         GROUP BY entry_id
+        HAVING SUM(debit) &lt;&gt; SUM(credit));</pre>
 
 <div class="chan">
-  <p>The other 22,432 lines include wages, tax payments, transfers between the company's own accounts and bank fees, which have no invoice to match.</p>
+  <p>Entry lines carry no time of their own, so this check covers every entry in the ledger at the moment it ran.</p>
 </div>
 
-<h2>4. Use of the software</h2>
-<p class="ra">Result: <b>409,668</b> actions by people, <b>29 May 2026</b> to <b>5 September 2026</b>, on
-<b>94</b> of those <b>100</b> days.</p>
-<pre>SELECT COUNT(*)                                          AS actions,
-       MIN(date(created_at))                             AS first_day,
-       MAX(date(created_at))                             AS last_day,
-       COUNT(DISTINCT date(created_at))                  AS days_with_activity
+<h2>4. Days in use</h2>
+<p class="ra">Result: someone posted an entry or saved an invoice on <b>every day</b> from 12 June 2026 to 22 December 2026, <b>194</b> days in a row.</p>
+<pre>SELECT DISTINCT date(created_at, '+7 hours') AS day_in_vietnam
   FROM audit_logs
- WHERE user_id IS NOT NULL
-   AND user_id NOT LIKE 'script:%';</pre>
-
-<div class="chan">
-  <p>The two filters leave out <b>40</b> rows from scheduled jobs and <b>6,051</b> written before a signed-in user was attached.</p>
-</div>
-
-<h2>5. Hours at the keyboard</h2>
-<p class="ra">Result: <b>105</b> hours in June, <b>181</b> hours in July and <b>236</b> hours in August.</p>
-<pre>-- Gaps of five minutes or less between one person's consecutive actions
--- are counted as time at the keyboard. A longer gap is not.
-SELECT user_id, created_at
-  FROM audit_logs
- WHERE user_id IS NOT NULL
+ WHERE created_at &lt; '2026-12-22 08:09:00'
+   AND action IN ('ledger.confirm', 'invoice.save')
+   AND user_id IS NOT NULL
    AND user_id NOT LIKE 'script:%'
- ORDER BY user_id, created_at;</pre>
+   AND (actor_kind IS NULL OR actor_kind = 'nguoi')
+   AND COALESCE(user_email, '') NOT LIKE 'operator%'
+ ORDER BY 1;</pre>
 
 <div class="chan">
-  <p>Hours rose over the same months, while the companies on the system grew to 43 by 5 September.</p>
-  <p>The five minute rule is applied afterwards in code. It is a judgement call: change the threshold and the hours change.</p>
+  <p><code>ledger.confirm</code> is posting an entry. <code>invoice.save</code> is saving an invoice. The filters keep people only, and leave out scripts, scheduled jobs and the software's own account. In Vietnamese, <code>'nguoi'</code> means person.</p>
+  <p>The run of days is counted afterwards: walk back from 22 December until a day is missing.</p>
 </div>
 
-<h2>6. What the accountant corrects</h2>
-<p class="ra">Result: <b>10,724</b> times a person changed the account the software proposed.
-<b>5,734</b> of them kept the suggested category but chose a more specific one inside it.</p>
-<pre>SELECT json_extract(metadata, '$.previous') AS proposed,
-       json_extract(metadata, '$.next')     AS chosen,
-       COUNT(*)                        AS times
+<h2 id="businesses-in-use">5. Businesses in use</h2>
+<p class="ra">Result: <b>71</b> client businesses of the practice are set up. <b>46</b> of them had new journal entries in the last 30 days, <b>10</b> had entries only before that, and <b>15</b> have none yet.</p>
+<pre>SELECT COUNT(DISTINCT client_id) AS businesses_with_new_entries
+  FROM ledger_entries
+ WHERE created_at &gt;= datetime('2026-12-22 08:09:00', '-30 days')
+   AND created_at &lt;  '2026-12-22 08:09:00';</pre>
+<pre>SELECT COUNT(DISTINCT client_id) AS businesses_with_entries
+  FROM ledger_entries
+ WHERE created_at &lt; '2026-12-22 08:09:00';</pre>
+<pre>SELECT COUNT(*) AS business_profiles
+  FROM clients
+ WHERE created_at &lt; '2026-12-22 08:09:00';</pre>
+
+<div class="chan">
+  <p><b>How 71 splits.</b> The first query gives 46. The second gives 56 that ever had entries: 56 minus 46 leaves 10 with entries only before that. The third gives 71 set up: 71 minus 56 leaves 15 with none yet.</p>
+  <p>A business is set up when its profile is created. It had new entries when someone made journal entries for it. The last 30 days end at 15:09 on 22 December 2026.</p>
+</div>
+
+<h2>6. Accounts in use</h2>
+<p class="ra">Result: <b>9</b> user accounts were used in the 30 days to 22 December 2026.</p>
+<pre>SELECT COUNT(DISTINCT user_id) AS accounts
   FROM audit_logs
- WHERE action = 'ledger.line.account_edit'
- GROUP BY proposed, chosen
- ORDER BY times DESC;</pre>
+ WHERE created_at &gt;= datetime('2026-12-22 08:09:00', '-30 days')
+   AND created_at &lt;  '2026-12-22 08:09:00'
+   AND user_id IS NOT NULL
+   AND user_id NOT LIKE 'script:%'
+   AND (actor_kind IS NULL OR actor_kind = 'nguoi')
+   AND COALESCE(user_email, '') NOT LIKE 'operator%';</pre>
 
 <div class="chan">
-  <p>Ten thousand changes looks like a big gap for automation. Split by day, three days alone carry 60.4%, and ten days carry 82.4%. Most of it was one person cleaning up old imports, not everyday corrections.</p>
-  <p>The costly part is the checking, not the changes. So the aim moved from better guesses to showing what has already been checked.</p>
+  <p>These are accounts, not people. Scripts and the software's own account are left out.</p>
 </div>
 
+<h2 id="businesses-by-month">7. Businesses with new entries, month by month</h2>
+<p class="ra">Result: <b>13</b> client businesses had new journal entries in June 2026, <b>48</b> in October and <b>46</b> in November.</p>
+<div class="cuon">
+<table>
+  <thead><tr><th>Month of 2026</th><th>Had new entries that month</th><th>Set up by the end of that month</th></tr></thead>
+  <tbody>
+    <tr><td>June</td><td>13</td><td>14</td></tr>
+    <tr><td>July</td><td>21</td><td>28</td></tr>
+    <tr><td>August</td><td>38</td><td>44</td></tr>
+    <tr><td>September</td><td>42</td><td>52</td></tr>
+    <tr><td>October</td><td>48</td><td>63</td></tr>
+    <tr><td>November</td><td>46</td><td>68</td></tr>
+  </tbody>
+</table>
+</div>
+<pre>SELECT strftime('%Y-%m', created_at, '+7 hours') AS month_in_vietnam,
+       COUNT(DISTINCT client_id)                 AS businesses_with_new_entries
+  FROM ledger_entries
+ WHERE created_at &lt; '2026-11-30 17:00:00'
+ GROUP BY 1
+ ORDER BY 1;</pre>
+<pre>SELECT strftime('%Y-%m', created_at, '+7 hours') AS month_in_vietnam,
+       COUNT(*)                                  AS businesses_set_up
+  FROM clients
+ WHERE created_at &lt; '2026-11-30 17:00:00'
+ GROUP BY 1
+ ORDER BY 1;</pre>
+
+<div class="chan">
+  <p><b>December is left out</b> because it is not over. For the latest count, see section 5, which uses the last 30 days.</p>
+  <p>Times are stored in UTC, so <code>'+7 hours'</code> puts each entry in its Vietnam month. November there ends at 17:00 UTC on 30 November.</p>
+  <p>The second query counts the businesses set up in each month. The table adds them up: 1 in May and 13 in June make 14 by the end of June, and so on.</p>
+</div>
+
+<h2 id="typing-time">8. Time to type one invoice by hand</h2>
+<p class="ra">Result: <b>209</b> of the 210 typed invoices have a time. The middle one took <b>121 seconds</b>, about 2 minutes. A quarter took under <b>72 seconds</b>, and a quarter took over <b>266 seconds</b>.</p>
+<pre>WITH clicks AS (
+  SELECT user_id,
+         MIN(created_at) AS started,
+         MAX(created_at) AS ended,
+         MAX(action = 'invoice.manual_create'
+             AND COALESCE(metadata, '') NOT LIKE '%keptExistingId%') AS saves_typed_invoice
+    FROM audit_logs
+   WHERE created_at &lt; '2026-12-22 08:09:00'
+     AND user_id IS NOT NULL
+     AND user_id NOT LIKE 'script:%'
+     AND (actor_kind IS NULL OR actor_kind = 'nguoi')
+     AND COALESCE(user_email, '') NOT LIKE 'operator%'
+   GROUP BY COALESCE(correlation_id, user_id || created_at)
+),
+timed AS (
+  SELECT saves_typed_invoice,
+         (julianday(started) - julianday(LAG(ended) OVER (
+            PARTITION BY user_id, date(started, '+7 hours')
+            ORDER BY started))) * 86400 AS seconds_since_last_action
+    FROM clicks
+)
+SELECT ROUND(seconds_since_last_action) AS seconds
+  FROM timed
+ WHERE saves_typed_invoice = 1
+   AND seconds_since_last_action IS NOT NULL
+ ORDER BY 1;</pre>
+
+<figure class="bd" id="typing-time-chart">
+  <p class="bd-hoi">How long did people take to type one invoice?</p>
+  <p class="bd-tra">About 2 minutes.</p>
+  <p class="bd-tom">209 invoices, typed from July to December 2026. About half took less than 2 minutes, and about half took longer.</p>
+  <ul class="bd-hang" style="--max:59" role="img" aria-label="Invoices typed by hand, by time taken: under 1 minute 44; 1 to 2 minutes 59; 2 to 3 minutes 31; 3 to 5 minutes 28; 5 to 10 minutes 29; 10 to 30 minutes 12; 30 minutes or more 6.">
+    <li aria-hidden="true" title="Under 1 minute: 44 invoices"><span class="bd-h-nhan">Under 1 min</span><span class="bd-h-ray"><span class="bd-h-thanh" style="--v:44"></span><span class="bd-h-so">44</span></span></li>
+    <li aria-hidden="true" title="1 to 2 minutes: 59 invoices"><span class="bd-h-nhan">1 to 2 min</span><span class="bd-h-ray"><span class="bd-h-thanh" style="--v:59"></span><span class="bd-h-so">59</span></span></li>
+    <li aria-hidden="true" title="2 to 3 minutes: 31 invoices"><span class="bd-h-nhan">2 to 3 min</span><span class="bd-h-ray"><span class="bd-h-thanh" style="--v:31"></span><span class="bd-h-so">31</span></span></li>
+    <li aria-hidden="true" title="3 to 5 minutes: 28 invoices"><span class="bd-h-nhan">3 to 5 min</span><span class="bd-h-ray"><span class="bd-h-thanh" style="--v:28"></span><span class="bd-h-so">28</span></span></li>
+    <li aria-hidden="true" title="5 to 10 minutes: 29 invoices"><span class="bd-h-nhan">5 to 10 min</span><span class="bd-h-ray"><span class="bd-h-thanh" style="--v:29"></span><span class="bd-h-so">29</span></span></li>
+    <li aria-hidden="true" title="10 to 30 minutes: 12 invoices"><span class="bd-h-nhan">10 to 30 min</span><span class="bd-h-ray"><span class="bd-h-thanh" style="--v:12"></span><span class="bd-h-so">12</span></span></li>
+    <li aria-hidden="true" title="30 minutes or more: 6 invoices"><span class="bd-h-nhan">30 min or more</span><span class="bd-h-ray"><span class="bd-h-thanh" style="--v:6"></span><span class="bd-h-so">6</span></span></li>
+  </ul>
+  <figcaption>Timed from the person's previous action to the save. Pauses and other work make single times rough, so the middle time is used, not the average.</figcaption>
+</figure>
+
+<div class="chan">
+  <p>The activity log records actions such as saving an invoice. One click can write several rows, so rows that share a <code>correlation_id</code> count as one action. A typed invoice's time runs from the same account's previous action that day to the save.</p>
+  <p><code>'keptExistingId'</code> marks a save that found the invoice already there and created nothing. Those are left out. The middle time, the median, is the 105th of the 209 times. The 210th typed invoice has no time, because it was that person's first action of the day.</p>
+  <p>This query ran on the backup copy taken at 06:12 that morning, so it does not load the working system. No invoice was typed between then and 15:09. A second script, written separately, got the same count and the same median.</p>
+</div>
+
+<h2 id="estimate">9. An estimate: typing these by hand</h2>
+<p class="ra">Estimate: typing the 56,207 invoices from e-invoice files by hand would take about <b>1,900 hours</b>. Loading the files instead takes about <b>220 hours</b> of people's time. That saves about <b>1,700 hours</b>.</p>
+<div class="chan">
+  <p><b>This section is an estimate, not a count.</b> It multiplies the counted invoices by measured times. It compares two ways to do the same job. It is not how the office worked before. Checking and approving come after both, and are not counted.</p>
+</div>
+<div class="cuon">
+<table class="bang-buoc">
+  <thead><tr><th>Step</th><th>Working</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Typing by hand</td><td>56,207 invoices × 121 seconds, the middle time from section 8</td><td>1,889 hours, so about 1,900</td></tr>
+    <tr><td>Loading the files</td><td>56,207 invoices × 14 seconds, from the query below</td><td>219 hours, so about 220</td></tr>
+    <tr><td>Time saved</td><td>1,889 hours − 219 hours</td><td>1,670 hours, so about 1,700</td></tr>
+    <tr><td>In months of work</td><td>1,670 hours ÷ 208 hours a month</td><td>About 8 months for one person</td></tr>
+    <tr><td>If typing is quick</td><td>56,207 invoices × 72 seconds. A quarter were typed faster than this.</td><td>1,124 hours, so about 1,100</td></tr>
+    <tr><td>If typing is slow</td><td>56,207 invoices × 266 seconds. A quarter were typed slower than this.</td><td>4,153 hours, so about 4,200</td></tr>
+    <tr><td>At a clerk's pay</td><td>1,670 hours × 44,773 dong an hour</td><td>About 75 million dong, or NZ$5,300</td></tr>
+    <tr><td>At minimum pay</td><td>1,670 hours × 25,500 dong an hour</td><td>About 43 million dong, or NZ$3,000</td></tr>
+  </tbody>
+</table>
+</div>
 <div class="the">
-  <p><b>What this page is for.</b> In this work, someone asks which rows you counted, which you left out, and whether you noticed the difference.</p>
+  <dl>
+    <dt>Invoices</dt><dd>Only the 56,207 from e-invoice files (section 1). The 17,643 from tax office lists are left out.</dd>
+    <dt>A clerk's pay</dt><dd>9,312,800 dong a month in 2024, for the group the survey calls Clerks, which includes accounting clerks. The average for all employees was 8,673,600. The range runs from 6,406,000 for skilled farm workers to 14,312,100 for managers. Source: <a href="https://www.nso.gov.vn/wp-content/uploads/2026/05/01-Sach-Bao-cao-lao-dong-viec-lam-2024-tieng-Anh_up-web.pdf#page=42">Labour Force Survey 2024</a>, table 3.5, page 41 (page 42 of the file), National Statistics Office of Vietnam, in English.</dd>
+    <dt>Minimum pay</dt><dd>5,310,000 dong a month, or 25,500 an hour. This is the highest of four regional rates for 2026, set by Decree 293/2025 and <a href="https://en.baochinhphu.vn/new-policies-take-effect-from-january-2026-111260102154753694.htm">reported in English</a> by the government's news site.</dd>
+    <dt>Hours and dollars</dt><dd>A month of work is 26 days of 8 hours, or 208 hours, so 9,312,800 ÷ 208 = 44,773 dong an hour. One New Zealand dollar was about 14,000 dong on 22&nbsp;December 2026. Vietnamese pay is used because the work is in Vietnam.</dd>
+  </dl>
+</div>
+<p class="ra">Loading files, over 30 days: people spent <b>21.2</b> hours loading <b>5,392</b> invoices, in <b>427</b> saves. That is 14 seconds each.</p>
+<pre>WITH clicks AS (
+  SELECT user_id,
+         MIN(created_at) AS started,
+         MAX(created_at) AS ended,
+         COUNT(DISTINCT CASE WHEN action = 'invoice.save'
+                             THEN entity_id END) AS invoices_saved
+    FROM audit_logs
+   WHERE created_at &gt;= '2026-11-22 00:15:47'
+     AND created_at &lt;  '2026-12-22 00:15:47'
+     AND user_id IS NOT NULL
+     AND user_id NOT LIKE 'script:%'
+     AND (actor_kind IS NULL OR actor_kind = 'nguoi')
+     AND COALESCE(user_email, '') NOT LIKE 'operator%'
+   GROUP BY COALESCE(correlation_id, user_id || created_at)
+),
+timed AS (
+  SELECT invoices_saved,
+         (julianday(ended) - julianday(started)) * 86400 AS seconds_inside,
+         (julianday(started) - julianday(LAG(ended) OVER (
+            PARTITION BY user_id, date(started, '+7 hours')
+            ORDER BY started))) * 86400 AS seconds_before
+    FROM clicks
+)
+SELECT COUNT(*)            AS saves,
+       SUM(invoices_saved) AS invoices,
+       ROUND(SUM(MIN(COALESCE(seconds_before, 0), 300)
+                 + seconds_inside) / 3600, 2) AS hours
+  FROM timed
+ WHERE invoices_saved &gt; 0;</pre>
+<div class="chan">
+  <p>A save's time is the gap from the same account's previous action that day, at most 5 minutes, because people take breaks. The first action of a day counts as zero. The time the save itself takes is added.</p>
+  <p>These two rules can make loading look a little quicker than it was. Typing is understated too: under the same rules it would average about 2.5 minutes, not 2.</p>
+  <p>This query also ran on the backup copy taken at 06:12 on 22 December. A separate script got 426 saves, 5,391 invoices and 21.2 hours: one save fewer, and the same 14 seconds each.</p>
+</div>
+<div class="chan">
+  <p><b>Why it may be too high.</b> Typing in another program might be faster. Some invoices might never need typing at all.</p>
+  <p><b>Why it may be too low.</b> Typed invoices were simpler, with 1.4 lines on average against 3.2. Tax office lists and employer costs are left out.</p>
 </div>
 
 <footer>
-  <p>Column and table names are as the database defines them. No client names, tax numbers or money amounts appear here.</p>
+  <p>Column and table names are as the database defines them. No client names, tax numbers or client money amounts appear here.</p>
   <p><a href="mailto:ledinhduc1612@gmail.com">ledinhduc1612@gmail.com</a></p>
 </footer>
 
 </div>
 
 <script>
-
 (function () {
   var thanh = document.querySelector('.thanh-dinh')
   var nut = document.querySelector('[data-len-dau]')

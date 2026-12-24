@@ -13,12 +13,12 @@
     <span class="thanh-dau" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFAF0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span>
     <span class="thanh-nhan" aria-hidden="true">Portfolio</span>
     <nav class="thanh-lk" aria-label="Pages of this portfolio">
-      <a href="index.html" title="The main page">Main page</a>
-      <a href="quy-tac.html" title="One business rule, written in full">A rule</a>
-      <a href="so-lieu.html" title="Every figure with its SQL">Six numbers</a>
-      <a href="uat.html" aria-current="page" title="You are on this page: User acceptance test">Test script</a>
+      <a href="index.html" title="The main page">Home</a>
+      <a href="quy-tac.html" title="One business rule, written in full">Business rule</a>
+      <a href="so-lieu.html" title="Each figure with the SQL behind it">Numbers and SQL</a>
+      <a href="uat.html" aria-current="page" title="You are on this page: User acceptance test script">UAT script</a>
     </nav>
-    <button type="button" class="thanh-len" data-len-dau>
+    <button type="button" class="thanh-len" data-len-dau aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5M5 12l7-7 7 7"/>
@@ -31,16 +31,18 @@
 
 <p class="nhom">Working document · Ducky Books</p>
 <h1>The acceptance test script</h1>
-<p class="dan">In plain words: a checklist for the chief accountant to run on real books before a new version is used.</p>
+<p class="dan">In plain words: a checklist for the chief accountant to run on real books before a new version is used.</p>
 
-<p class="dan">When it was written, about <b>6,000</b> automated tests were passing. There are now over <b>24,000</b>. Still, tests only prove the software does what it was told, not that a day’s work finishes with the right numbers. This script sets out 32 steps to run on real books.</p>
+<p class="dan">Automated tests show that the software does what it was told. They can't show that a day's work ends with the right numbers, so this script has 32 steps to run on real books. No full run has been recorded yet, so the form at the end is still blank.</p>
 
-<p class="dan">Written on <b>2 August 2026</b>, after nine weeks of real use, so it tests what was actually built.</p>
+<p class="dan">When the script was written, about <b>6,000</b> automated tests were passing. In the last full run, on 22 December 2026, <b>44,088</b> passed, none failed, and 24 were skipped.</p>
+
+<p class="dan">Written on <b>2 August 2026</b>, when the practice was already using it every day, so it tests what was actually built.</p>
 
 <div class="the">
 
   <p><b>Who should run it.</b> The chief accountant, on a client's real books.
-  <b>Not me:</b> the builder should be the last to judge whether it works.</p>
+  <b>Not me,</b> because I worked on it.</p>
 
 </div>
 
@@ -60,7 +62,7 @@
 </div>
 
 <div class="chan">
-  <p><b>One fail in Group A or B stops the release</b> until it is fixed. Steps marked <code>[POSTS]</code> change real books, so the run starts with a backup.</p>
+  <p><b>One fail in Group A or B stops the release</b> until it is fixed. Steps marked <code>[POSTS]</code> change real books, so take a backup first.</p>
 </div>
 
 <h2>Group A &middot; One invoice <span class="dan">(blocks release)</span></h2>
@@ -88,7 +90,7 @@
   <tbody>
     <tr><td>B1</td><td>Raise a cash receipt <code>[POSTS]</code></td><td>Cash book rises correctly; the receipt required by law prints.</td></tr>
     <tr><td>B2</td><td>Print that receipt</td><td>Activity log records the print.</td></tr>
-    <tr><td>B3</td><td>Load a month of bank statement</td><td>Lines read equals lines in file; <b>no line swallowed into a zero</b>.</td></tr>
+    <tr><td>B3</td><td>Load a month of bank statement</td><td>Lines read equals lines in file; <b>no line read in as zero</b>.</td></tr>
     <tr><td>B4</td><td>Match a receipt to an invoice <code>[POSTS]</code></td><td>Invoice moves to Paid; receivable falls correctly.</td></tr>
     <tr><td>B5</td><td>Open Receivables</td><td>Total equals sum of unpaid invoices; a customer opens to each invoice.</td></tr>
     <tr><td>B6</td><td>Add a stock item</td><td>The account for cost of goods sold fills in from the item's category, and can still be changed.</td></tr>
@@ -101,7 +103,7 @@
 </table>
 </div>
 
-<p class="dan">B11 is not a technical rule. On 31 July the chief accountant chose it from the options I set out.</p>
+<p class="dan">B11 is not a technical rule. On 31 July the chief accountant chose it from the options I set out.</p>
 
 <h2>Group C &middot; Reports and tax returns <span class="dan">(recorded, does not block)</span></h2>
 
@@ -153,12 +155,12 @@ Things you want the software to do:</div>
 <h2>When this script expires</h2>
 
 <div class="chan">
-  <p>Run it again after any change to the code for posting, stock or tax, or to how the database is laid out. Also after a change to a tax rule, a statutory form or the machine, and after a restore.</p>
-  <p><b>A result belongs to exactly one version.</b></p>
+  <p>Run it again after any change to the code for posting, stock or tax, or to how the database is laid out. Also after a change to a tax rule, a statutory form or the machine, and after a restore.</p>
+  <p><b>A result belongs to exactly one version.</b></p>
 </div>
 
 <div class="the">
-  <p><b>Why show this.</b> Someone had to decide what "working" means, write it down so others could check it, and record whose decision it was. That is the other half of the job.</p>
+  <p><b>Why show this.</b> Before anyone can test software, someone has to say what "working" means. This is how it was written down for Ducky Books.</p>
 </div>
 
 <footer>
